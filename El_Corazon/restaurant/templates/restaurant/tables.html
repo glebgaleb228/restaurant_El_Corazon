@@ -1,0 +1,106 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<style>
+    .reservation-title {
+        text-align: center;
+        margin: 10px 0 20px;
+        font-size: 2rem;
+    }
+
+    .table-grid {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .table-card {
+        background: #fdfdfd;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 14px 24px rgba(0,0,0,0.45);
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        transition: transform 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .table-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.65);
+    }
+
+    .table-visual {
+        height: 130px;
+        background:
+            radial-gradient(circle at 15% 20%, #ffcc80, transparent 55%),
+            radial-gradient(circle at 80% 80%, #ffab91, transparent 55%),
+            linear-gradient(135deg, #4caf50, #c62828);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.2rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .table-body {
+        padding: 12px;
+        text-align: center;
+    }
+
+    .table-title {
+        font-family: "Cinzel Decorative", "Poppins", serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c62828;
+        margin: 6px 0;
+    }
+
+    .table-info {
+        font-size: 0.85rem;
+        color: #555;
+    }
+</style>
+
+<h1 class="reservation-title">Оберіть столик</h1>
+
+<div class="table-grid">
+    <a href="{% url 'reservation' %}?table=table1" class="table-card">
+        <div class="table-visual">СТІЛ 1</div>
+        <div class="table-body">
+            <h3 class="table-title">Стіл №1</h3>
+            <p class="table-info">Біля вікна. До 2 гостей</p>
+        </div>
+    </a>
+
+    <a href="{% url 'reservation' %}?table=table2" class="table-card">
+        <div class="table-visual">СТІЛ 2</div>
+        <div class="table-body">
+            <h3 class="table-title">Стіл №2</h3>
+            <p class="table-info">У центрі залу. До 4 гостей</p>
+        </div>
+    </a>
+
+    <a href="{% url 'reservation' %}?table=table3" class="table-card">
+        <div class="table-visual">СТІЛ 3</div>
+        <div class="table-body">
+            <h3 class="table-title">Стіл №3</h3>
+            <p class="table-info">Біля бару. До 4 гостей</p>
+        </div>
+    </a>
+
+    <a href="{% url 'reservation' %}?table=table4" class="table-card">
+        <div class="table-visual">СТІЛ 4</div>
+        <div class="table-body">
+            <h3 class="table-title">Стіл №4</h3>
+            <p class="table-info">VIP-зона. До 6 гостей</p>
+        </div>
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends "restaurant/base.html" %}
+{% load static %}
+{% block content %}
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #ffefd5, #ffe4e1);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        color: #333;
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 2.5em;
+        color: #d32f2f;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        margin-top: 40px;
+        font-size: 2em;
+        color: #388e3c;
+        border-bottom: 2px solid #ddd;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .menu-category {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .dish-card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 15px;
+        width: 250px;
+        background: white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+        transform: scale(1.03);
+    }
+
+    .dish-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .dish-card h3 {
+        margin: 10px 0 5px;
+        font-size: 1.4em;
+        color: #d32f2f;
+    }
+
+    .dish-card p {
+        margin: 5px 0;
+        font-size: 1em;
+    }
+
+    .dish-card strong {
+        color: #388e3c;
+        font-size: 1.2em;
+    }
+</style>
+
+<h1>Меню</h1>
+
+{% for category in categories %}
+  <h2>{{ category.name }}</h2>
+  <div class="menu-category">
+    {% for dish in category.dishes.all %}
+      <div class="dish-card">
+        {% if dish.image %}
+          <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
+        {% endif %}
+        <h3>{{ dish.name }}</h3>
+        <p>{{ dish.description }}</p>
+        <p><strong>{{ dish.price }} грн</strong></p>
+      </div>
+    {% endfor %}
+  </div>
+{% endfor %}
+
+<h2>Популярні страви</h2>
+<div class="menu-category">
+  <div class="dish-card">
+    <img src="{% static 'img/tako_al_postor.jpg' %}" alt="taco al pastor">
+    <h3>Тако Аль Пастор</h3>
+    <p>Соковита свинина, маринована в ананасовому соку та спеціях, у тортильї з ананасом, цибулею, кінзою та лаймом.</p>
+    <p><strong>125 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/quesadilla.jpg' %}" alt="quesadilla">
+    <h3>Кесадилья</h3>
+    <p>Тортилья з розплавленим сиром і м’ясом або овочами, обсмажена до хрусткої скоринки. Подається з гуакамоле.</p>
+    <p><strong>75 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/spicy_mole.jpg' %}" alt="spicy mole">
+    <h3>Гострий соус моле</h3>
+    <p>Традиційний мексиканський соус із чилі, шоколаду, спецій і горіхів — ідеальний до м’яса або курки.</p>
+    <p><strong>15 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/burito.webp' %}" alt="burrito">
+    <h3>Буріто з куркою</h3>
+    <p>Тортилья, начинена соковитою куркою, рисом, квасолею, сиром та овочами. Подається з сальсою.</p>
+    <p><strong>110 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/nachos.png' %}" alt="nachos">
+    <h3>Начос з сирним соусом</h3>
+    <p>Хрусткі кукурудзяні чіпси з сирним соусом, сальсою, гуакамоле та перцем халапеньйо.</p>
+    <p><strong>85 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/enchiladas.webp' %}" alt="enchiladas">
+    <h3>Енчиладас</h3>
+    <p>Рулетики з тортильї, начинені м’ясом, квасолею та сиром, запечені під томатним соусом і сметаною.</p>
+    <p><strong>130 грн</strong></p>
+  </div>
+</div>
+
+<h2>Напої</h2>
+<div class="menu-category">
+  <div class="dish-card">
+    <img src="{% static 'img/orchata.jpg' %}" alt="orchata">
+    <h3>Орчата</h3>
+    <p>Традиційний мексиканський напій з рису, кориці та ванілі. Освіжає та чудово поєднується зі стравами з чилі.</p>
+    <p><strong>45 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/agua_fresca.jpg' %}" alt="agua fresca">
+    <h3>Agua Fresca</h3>
+    <p>Легкий фруктовий напій з манго або полуниці, підсолоджений натуральним нектаром.</p>
+    <p><strong>40 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/mohito.jpg' %}" alt="mohito">
+    <h3>Мохіто безалкогольний</h3>
+    <p>Свіже поєднання м’яти, лайму та газованої води з легким цукровим сиропом. Ідеально освіжає.</p>
+    <p><strong>55 грн</strong></p>
+  </div>
+
+  <div class="dish-card">
+    <img src="{% static 'img/coffee.jpg' %}" alt="coffee">
+    <h3>Кава по-мексиканськи</h3>
+    <p>Ароматна кава зі спеціями, корицею та невеликою кількістю какао. Подається гарячою.</p>
+    <p><strong>50 грн</strong></p>
+  </div>
+</div>
+
+{% endblock %}

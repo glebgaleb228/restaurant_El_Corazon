@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>El Corazón de México</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #0e0306;
+            --bg-accent: #1c0b10;
+            --bg-card: rgba(18, 6, 8, 0.9);
+            --primary: #ff5252;
+            --primary-soft: rgba(255, 82, 82, 0.2);
+            --accent: #ffcc80;
+            --accent-soft: rgba(255, 204, 128, 0.35);
+            --green: #4caf50;
+            --text-main: #f5f5f5;
+            --text-muted: #c7b9b9;
+            --border-soft: rgba(255, 255, 255, 0.12);
+            --shadow-deep: 0 24px 40px rgba(0, 0, 0, 0.7);
+            --radius-card: 22px;
+            --radius-pill: 999px;
+            --transition-fast: 0.22s ease;
+            --transition-med: 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "Poppins", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-main) !important;
+            background-image:
+                radial-gradient(circle at 20% 10%, rgba(198, 40, 40, 0.18), transparent 60%),
+                radial-gradient(circle at 80% 90%, rgba(27, 94, 32, 0.18), transparent 55%) !important;
+            background-attachment: fixed;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(
+                90deg,
+                rgba(27, 94, 32, 0.85),
+                rgba(0, 0, 0, 0.92),
+                rgba(198, 40, 40, 0.9)
+            );
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 14px;
+            background:
+                conic-gradient(from 210deg, #e53935, #ffb300, #2e7d32, #e53935);
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4),
+                         0 10px 18px rgba(0,0,0,0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-mark span {
+            font-family: "Cinzel Decorative", "Poppins", serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-title {
+            font-family: "Cinzel Decorative", "Poppins", serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.87rem;
+            padding: 7px 16px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: radial-gradient(circle at top, rgba(255,255,255,0.12), rgba(0,0,0,0.6));
+            box-shadow: 0 10px 18px rgba(0,0,0,0.65);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition:
+                background var(--transition-med),
+                color var(--transition-fast),
+                transform var(--transition-fast),
+                box-shadow var(--transition-med),
+                border-color var(--transition-fast);
+        }
+
+        nav a::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255,255,255,0.35), transparent 60%);
+            transform: translateX(-120%);
+            transition: transform 0.4s ease;
+        }
+
+        nav a:hover::before {
+            transform: translateX(120%);
+        }
+
+        nav a:hover {
+            background: radial-gradient(circle at top, rgba(255,82,82,0.85), rgba(183,28,28,0.95));
+            border-color: rgba(255,255,255,0.55);
+            color: #fff;
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 16px 30px rgba(0,0,0,0.85);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 32px auto 40px;
+            padding: 0 22px 40px;
+        }
+
+        .page-shell {
+            border-radius: var(--radius-card);
+            padding: 26px 22px 30px;
+            background:
+                radial-gradient(circle at top left, rgba(255, 82, 82, 0.1), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(255, 204, 128, 0.12), transparent 55%),
+                var(--bg-card);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-shell::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+            top: -40px;
+            right: -40px;
+            filter: blur(0.4px);
+        }
+
+        .page-shell::after {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+            bottom: -50px;
+            left: -30px;
+            filter: blur(0.2px);
+        }
+
+        h1, h2, h3 {
+            font-family: "Cinzel Decorative", "Poppins", serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin: 0 0 10px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-size: 0.97rem;
+        }
+
+        .lead {
+            font-size: 1.02rem;
+            color: #ffe0b2;
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent));
+        }
+
+        .divider-soft {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            margin: 16px 0;
+        }
+
+        .content-grid-2 {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .content-card {
+            border-radius: 18px;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.06), rgba(0,0,0,0.9));
+            border: 1px solid var(--border-soft);
+            padding: 16px 16px 18px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            background: radial-gradient(circle at top, rgba(255,255,255,0.04), rgba(0,0,0,0.9));
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: radial-gradient(circle at top, #ff5252, #c62828);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 14px 26px rgba(0,0,0,0.9);
+            transition: transform var(--transition-fast), box-shadow var(--transition-med), background var(--transition-med);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 20px 36px rgba(0,0,0,0.95);
+            background: radial-gradient(circle at top, #ff867c, #d32f2f);
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            opacity: 0.9;
+        }
+
+        .messages {
+            position: fixed;
+            top: 80px;
+            right: 22px;
+            max-width: 320px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .messages p {
+            margin: 0;
+            padding: 10px 12px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            box-shadow: 0 14px 24px rgba(0,0,0,0.85);
+            border: 1px solid var(--border-soft);
+            background: rgba(12, 5, 7, 0.96);
+            color: var(--text-main);
+        }
+
+        .messages .success {
+            border-left: 4px солid var(--green);
+            box-shadow: 0 14px 24px rgba(56,142,60,0.55);
+        }
+
+        .messages .error {
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 14px 24px rgba(229,57,53,0.6);
+        }
+
+        @media (max-width: 900px) {
+            .content-grid-2 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            nav {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            main {
+                margin: 22px auto 30px;
+                padding: 0 16px 30px;
+            }
+
+            .page-shell {
+                padding: 20px 18px 24px;
+                border-radius: 18px;
+            }
+
+            .messages {
+                right: 12px;
+                left: 12px;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-title {
+                font-size: 1rem;
+            }
+            nav a {
+                font-size: 0.78rem;
+                padding: 6px 13px;
+                letter-spacing: 0.1em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="nav-inner">
+        <div class="brand">
+            <div class="brand-mark">
+                <span>MX</span>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">El Corazón de México</span>
+                <span class="brand-sub">Authentic Taste &amp; Atmosphere</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Головна</a>
+            <a href="{% url 'menu' %}">Меню</a>
+            <a href="{% url 'about' %}">Про нас</a>
+            <a href="{% url 'reservation' %}">Бронювання</a>
+            <a href="{% url 'reviews' %}">Відгуки</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="page-shell">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+</body>
+</html>

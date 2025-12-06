@@ -1,0 +1,301 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<style>
+    .home-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+        gap: 20px;
+        align-items: center;
+    }
+
+    .home-hero-main-title {
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+    }
+
+    .home-hero-subtitle {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        max-width: 460px;
+    }
+
+    .home-hero-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .home-hero-pill {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.18);
+        background: radial-gradient(circle at top, rgba(255,255,255,0.06), rgba(0,0,0,0.9));
+        color: #ffe0b2;
+    }
+
+    .home-hero-card {
+        border-radius: 20px;
+        background:
+            radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 55%),
+            radial-gradient(circle at bottom right, rgba(255, 204, 128, 0.12), transparent 55%),
+            rgba(0, 0, 0, 0.9);
+        border: 1px solid var(--border-soft);
+        padding: 16px 18px 18px;
+        box-shadow: var(--shadow-deep);
+    }
+
+    .home-hero-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .home-hero-meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .home-hero-label {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.78rem;
+        color: var(--accent);
+    }
+
+    .home-hero-value {
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .home-hero-actions {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .home-hero-secondary-link {
+        font-size: 0.86rem;
+        text-decoration: none;
+        color: var(--accent);
+        opacity: 0.9;
+    }
+
+    .home-hero-secondary-link:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+    .home-reviews-section {
+        margin-top: 24px;
+    }
+
+    .home-reviews-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .home-reviews-title {
+        font-size: 1.2rem;
+        margin: 0;
+    }
+
+    .home-reviews-summary {
+        font-size: 0.9rem;
+        color: #ffe0b2;
+        text-align: right;
+    }
+
+    .home-reviews-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+
+    .home-review-card {
+        border-radius: 16px;
+        background: rgba(0,0,0,0.7);
+        border: 1px solid var(--border-soft);
+        padding: 10px 12px 12px;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.85);
+        font-size: 0.9rem;
+    }
+
+    .home-review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+    }
+
+    .home-review-name {
+        font-weight: 600;
+        color: #ffcc80;
+    }
+
+    .home-review-rating {
+        font-size: 0.9rem;
+    }
+
+    .home-review-comment {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .home-review-date {
+        margin-top: 4px;
+        font-size: 0.78rem;
+        color: #999;
+    }
+
+    .home-reviews-footer {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .home-reviews-link {
+        font-size: 0.86rem;
+        text-decoration: none;
+        color: var(--accent);
+        opacity: 0.9;
+    }
+
+    .home-reviews-link:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+        .home-hero-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .home-hero-secondary-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: radial-gradient(circle at top, rgba(255,255,255,0.08), rgba(0,0,0,0.6));
+        color: #ffe0b2;
+        text-decoration: none;
+        font-size: 0.86rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.7);
+        transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .home-hero-secondary-link:hover {
+        background: radial-gradient(circle at top, rgba(255,82,82,0.85), rgba(183,28,28,0.95));
+        border-color: rgba(255,255,255,0.55);
+        color: #fff;
+        transform: translateY(-1px) scale(1.03);
+        box-shadow: 0 16px 30px rgba(0,0,0,0.9);
+    }
+</style>
+
+<div class="home-hero-grid">
+    <div>
+        <div class="section-title">Ласкаво просимо</div>
+        <h1 class="home-hero-main-title">El Corazón de México в самому серці міста</h1>
+        <p class="home-hero-subtitle">
+            Атмосферний мексиканський ресторан зі свіжими інгредієнтами, автентичними стравами та затишними вечорами при свічках.
+        </p>
+
+        <div class="home-hero-highlights">
+            <span class="home-hero-pill">Орчата &amp; тако</span>
+            <span class="home-hero-pill">Жива атмосфера</span>
+            <span class="home-hero-pill">Затишні столики</span>
+        </div>
+
+        <div class="home-hero-actions">
+            <a href="{% url 'reservation' %}" class="btn-primary">Забронювати столик</a>
+            <a href="{% url 'menu' %}" class="home-hero-secondary-link">Переглянути меню</a>
+        </div>
+    </div>
+
+    <div class="home-hero-card">
+        <div class="tagline">Про ваші враження</div>
+        <div class="divider-soft"></div>
+
+        <div class="home-hero-meta">
+            <div class="home-hero-meta-row">
+                <span class="home-hero-label">Середній рейтинг</span>
+                {% if reviews_count %}
+                    <span class="home-hero-value">
+                        {{ reviews_avg|floatformat:1 }} ⭐
+                    </span>
+                {% else %}
+                    <span class="home-hero-value">Ще немає оцінок</span>
+                {% endif %}
+            </div>
+            <div class="home-hero-meta-row">
+                <span class="home-hero-label">Відгуків залишено</span>
+                <span class="home-hero-value">
+                    {{ reviews_count|default:0 }}
+                </span>
+            </div>
+        </div>
+
+        <div class="home-hero-actions">
+            <a href="{% url 'reviews' %}" class="home-hero-secondary-link">Читати всі відгуки →</a>
+        </div>
+    </div>
+</div>
+
+<div class="divider-soft"></div>
+
+<div class="home-reviews-section">
+    <div class="home-reviews-header">
+        <h2 class="home-reviews-title">Що кажуть гості</h2>
+        {% if reviews_count %}
+            <div class="home-reviews-summary">
+                {{ reviews_avg|floatformat:1 }} ⭐ з 5 · {{ reviews_count }} відгуків
+            </div>
+        {% endif %}
+    </div>
+
+    {% if latest_reviews %}
+        <div class="home-reviews-list">
+            {% for r in latest_reviews %}
+                <article class="home-review-card">
+                    <div class="home-review-header">
+                        <span class="home-review-name">{{ r.name }}</span>
+                        <span class="home-review-rating">
+                            {% for _ in "12345" %}
+                                {% if forloop.counter <= r.rating %}⭐{% endif %}
+                            {% endfor %}
+                        </span>
+                    </div>
+                    <p class="home-review-comment">
+                        {{ r.comment|truncatechars:140 }}
+                    </p>
+                    <div class="home-review-date">
+                        {{ r.created_at|date:"d.m.Y" }}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="home-reviews-footer">
+            <a href="{% url 'reviews' %}" class="home-reviews-link">Всі відгуки →</a>
+        </div>
+    {% else %}
+        <p>Ваш відгук може стати першим. Поділіться враженнями після візиту до нас 😊</p>
+    {% endif %}
+</div>
+
+{% endblock %}

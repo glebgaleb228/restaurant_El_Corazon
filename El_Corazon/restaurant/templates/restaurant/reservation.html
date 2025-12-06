@@ -1,0 +1,384 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<style>
+    .reservation-title {
+        text-align: center;
+        margin: 10px 0 20px;
+        font-size: 2rem;
+    }
+
+    .reservation-wrapper {
+        max-width: 1000px;
+        margin: 0 auto 30px;
+    }
+
+    .reservation-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    .tables-section h2,
+    .form-section h2 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .table-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+        align-items: stretch;
+    }
+
+    .table-card {
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 14px 24px rgba(0,0,0,0.45);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        transition:
+            transform 0.18s ease,
+            box-shadow 0.22s ease,
+            border-color 0.22s ease,
+            filter 0.22s ease;
+        border: 2px solid transparent;
+        color: #fff;
+        position: relative;
+        width: 100%;
+    }
+
+    .table-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.7);
+    }
+
+    .table-card.selected {
+        transform: scale(1.03);
+        border-color: #ffeb3b;
+        box-shadow: 0 20px 38px rgba(0,0,0,0.9);
+    }
+
+    .table-card.busy {
+        filter: grayscale(0.7);
+        cursor: not-allowed;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .table-card.busy:hover {
+        transform: none;
+    }
+
+    .table1-bg {
+        background:
+            linear-gradient(90deg, #704321, #4a2d15),
+            radial-gradient(circle at 20% 15%, rgba(255,224,178,0.25), transparent 60%);
+    }
+
+    .table2-bg {
+        background:
+            linear-gradient(120deg, #3e2723, #5d4037),
+            radial-gradient(circle at 80% 80%, rgba(255,204,128,0.18), transparent 55%);
+    }
+
+    .table3-bg {
+        background:
+            radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent),
+            repeating-linear-gradient(135deg, #757575 0 12px, #616161 12px 24px);
+    }
+
+    .table4-bg {
+        background:
+            radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 55%),
+            linear-gradient(135deg, #4a148c, #b71c1c);
+    }
+
+    .table-visual {
+        padding: 12px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+    }
+
+    .table-body {
+        padding: 8px 12px 10px;
+        text-align: center;
+    }
+
+    .table-title {
+        font-family: "Cinzel Decorative", "Poppins", serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 4px 0 6px;
+        color: #ffeb3b;
+    }
+
+    .table-info {
+        font-size: 0.85rem;
+        color: #eee;
+        margin-bottom: 4px;
+    }
+
+    .table-capacity {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #c8ffda;
+    }
+
+    .table-state {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        background: rgba(0,0,0,0.6);
+    }
+
+    .table-state-free {
+        border: 1px solid #c8ffda;
+        color: #c8ffda;
+    }
+
+    .table-state-busy {
+        border: 1px solid #ff8a80;
+        color: #ff8a80;
+    }
+
+    .form-section {
+        background: rgba(0, 0, 0, 0.45);
+        padding: 18px 18px 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.18);
+        box-shadow: 0 14px 26px rgba(0,0,0,0.8);
+    }
+
+    .form-section form p {
+        margin-bottom: 12px;
+    }
+
+    .form-section input,
+    .form-section select,
+    .form-section textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.25);
+        background: rgba(0,0,0,0.55);
+        color: #f5f5f5;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+    }
+
+    .form-section input:focus,
+    .form-section select:focus,
+    .form-section textarea:focus {
+        outline: none;
+        border-color: #ff5252;
+        box-shadow: 0 0 0 1px rgba(255,82,82,0.7);
+    }
+
+    .selected-table-label {
+        font-size: 0.9rem;
+        color: #ffcc80;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .reservation-btn {
+        width: 100%;
+        padding: 10px;
+        margin-top: 4px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.5);
+        background: radial-gradient(circle at top, #ff5252, #c62828);
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 14px 26px rgba(0,0,0,0.9);
+        transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .reservation-btn:hover {
+        transform: translateY(-1px) scale(1.01);
+        box-shadow: 0 18px 32px rgba(0,0,0,0.95);
+        background: radial-gradient(circle at top, #ff867c, #d32f2f);
+    }
+
+    .back-to-tables-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 10px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.4);
+        background: rgba(0,0,0,0.4);
+        color: #ffcc80;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.8);
+        transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .back-to-tables-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.9);
+        background: rgba(0,0,0,0.7);
+    }
+
+    .step-hidden {
+        display: none;
+    }
+
+    @media (min-width: 850px) {
+        .reservation-layout.with-form {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+    }
+</style>
+
+<h1 class="reservation-title">Бронювання столика</h1>
+
+{% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <p class="{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="reservation-wrapper">
+    <div class="reservation-layout">
+
+        <div id="step-tables">
+            <section class="tables-section">
+                <h2>1. Оберіть столик</h2>
+
+                <div class="table-grid">
+                    {% for table in tables %}
+                        <article
+                            class="table-card
+                                {% if forloop.counter == 1 %}table1-bg{% elif forloop.counter == 2 %}table2-bg{% elif forloop.counter == 3 %}table3-bg{% else %}table4-bg{% endif %}
+                                {% if table.id in busy_table_ids %} busy{% endif %}"
+                            data-id="{{ table.id }}"
+                            data-label="{{ table.number }}"
+                        >
+                            <span class="table-state {% if table.id in busy_table_ids %}table-state-busy{% else %}table-state-free{% endif %}">
+                                {% if table.id in busy_table_ids %}Заброньований{% else %}Вільний{% endif %}
+                            </span>
+
+                            <div class="table-visual">
+                                {{ table.number|upper }}
+                            </div>
+
+                            <div class="table-body">
+                                <h3 class="table-title">{{ table.number }}</h3>
+
+                                {% if table.location %}
+                                    <p class="table-info">{{ table.location }}</p>
+                                {% endif %}
+
+                                <p class="table-capacity">До {{ table.capacity }} гостей</p>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+
+        <div id="step-form" class="step-hidden">
+            <section class="form-section">
+                <button type="button" id="back-to-tables-btn" class="back-to-tables-btn">← Назад до столиків</button>
+                <h2>2. Заповніть дані</h2>
+
+                <p id="selected-table-label" class="selected-table-label">
+                    Столик не вибрано
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="reservation-btn">Забронювати</button>
+                </form>
+            </section>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    (function() {
+        const cards = document.querySelectorAll('.table-card');
+        const stepTables = document.getElementById('step-tables');
+        const stepForm = document.getElementById('step-form');
+        const label = document.getElementById('selected-table-label');
+        const hiddenInput = document.getElementById('id_table');
+        const backBtn = document.getElementById('back-to-tables-btn');
+
+        stepForm.classList.add('step-hidden');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                if (card.classList.contains('busy')) {
+                    return;
+                }
+
+                cards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+
+                const tableId = card.dataset.id;
+                const tableLabel = card.dataset.label;
+
+                if (hiddenInput) {
+                    hiddenInput.value = tableId;
+                }
+
+                if (label) {
+                    label.textContent = "Обраний столик: " + tableLabel;
+                }
+
+                stepTables.classList.add('step-hidden');
+                stepForm.classList.remove('step-hidden');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                stepForm.classList.add('step-hidden');
+                stepTables.classList.remove('step-hidden');
+
+                cards.forEach(c => c.classList.remove('selected'));
+
+                if (hiddenInput) {
+                    hiddenInput.value = "";
+                }
+
+                if (label) {
+                    label.textContent = "Столик не вибрано";
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    })();
+</script>
+
+{% endblock %}
